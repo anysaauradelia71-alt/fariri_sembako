@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id" x-data="{ kategoriAktif: 'semua' }">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fariri Sembako - Toko Sembako Online Terpercaya</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            sky: '#0284c7',
+                            lightsky: '#e0f2fe',
+                            dark: '#0f172a'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body class="bg-slate-50 font-sans text-brand-dark antialiased selection:bg-brand-lightsky selection:text-brand-sky">
+
+    <div class="bg-brand-sky text-white text-xs font-medium py-2 px-4 text-center tracking-wide">
+        🎉 Gratis Ongkir khusus area sekitar toko dengan minimal belanja Rp 100.000!
+    </div>
+
+    <nav class="bg-white/80 backdrop-blur-md border-b border-slate-100 sticky top-0 z-50 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center gap-2 group cursor-pointer">
+                    <div class="bg-brand-sky text-white p-2 rounded-xl shadow-md shadow-sky-100 group-hover:scale-105 transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-xl font-bold leading-none tracking-tight text-brand-sky">Fariri</span>
+                        <span class="text-xs font-semibold text-slate-400 tracking-wider uppercase mt-0.5">Sembako</span>
+                    </div>
+                </div>
+
+                <div class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+                    <a href="#" class="text-brand-sky border-b-2 border-brand-sky pb-1">Beranda</a>
+                    <a href="#produk-section" class="hover:text-brand-sky transition pb-1">Katalog Produk</a>
+                    <a href="#Keunggulan" class="hover:text-brand-sky transition pb-1">Keunggulan</a>
+                    <a href="#kontak" class="hover:text-brand-sky transition pb-1">Hubungi Kami</a>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <button class="bg-slate-100 text-slate-700 px-4 py-2.5 rounded-full text-sm font-semibold hover:bg-brand-lightsky hover:text-brand-sky transition flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                        <span class="hidden sm:inline">Cari Sembako...</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bg-gradient-to-b from-brand-lightsky/60 to-slate-50 py-20 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <span class="bg-white text-brand-sky text-xs font-bold px-4 py-2 rounded-full uppercase tracking-widest shadow-sm border border-sky-100/50">PASAR ONLINE KELUARGA</span>
+            <h1 class="text-4xl md:text-6xl font-extrabold mt-6 tracking-tight text-slate-900 leading-tight">
+                Penuhi Dapur Anda,<br><span class="text-brand-sky bg-gradient-to-r from-brand-sky to-sky-600 bg-clip-text text-transparent">Tanpa Ribet Keluar Rumah</span>
+            </h1>
+            <p class="text-slate-500 mt-6 max-w-2xl mx-auto text-base md:text-lg leading-relaxed">
+                Fariri Sembako menyediakan beras premium, minyak goreng jernih, gula murni, telur fresh, dan bumbu dapur lengkap dengan harga grosir yang bersahabat.
+            </p>
+            <div class="mt-10 flex flex-wrap justify-center gap-4">
+                <a href="#produk-section" class="bg-brand-sky text-white px-8 py-4 rounded-full font-bold text-sm shadow-lg shadow-sky-200 hover:bg-sky-600 transition hover:-translate-y-0.5">
+                    Mulai Belanja Sekarang
+                </a>
+                <a href="#kontak" class="bg-white text-slate-700 border border-slate-200 px-8 py-4 rounded-full font-bold text-sm hover:bg-slate-50 transition">
+                    Tanya CS Toko
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main id="produk-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 border-b border-slate-100 pb-6">
+            <div>
+                <h2 class="text-3xl font-black text-slate-900 tracking-tight">Katalog Sembako Lengkap</h2>
+                <p class="text-slate-400 text-sm mt-1">Stok diperbarui secara real-time demi kesegaran dapur Anda.</p>
+            </div>
+            
+            <div class="flex flex-wrap gap-2 text-xs md:text-sm font-bold">
+                <button @click="kategoriAktif = 'semua'" :class="kategoriAktif === 'semua' ? 'bg-brand-sky text-white shadow-md shadow-sky-100' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'" class="px-5 py-2.5 rounded-full transition cursor-pointer">
+                    Semua Produk
+                </button>
+                <button @click="kategoriAktif = 'pokok'" :class="kategoriAktif === 'pokok' ? 'bg-brand-sky text-white shadow-md shadow-sky-100' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'" class="px-5 py-2.5 rounded-full transition cursor-pointer">
+                    Bahan Pokok
+                </button>
+                <button @click="kategoriAktif = 'dapur'" :class="kategoriAktif === 'dapur' ? 'bg-brand-sky text-white shadow-md shadow-sky-100' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'" class="px-5 py-2.5 rounded-full transition cursor-pointer">
+                    Kebutuhan Dapur
+                </button>
+                <button @click="kategoriAktif = 'bumbu'" :class="kategoriAktif === 'bumbu' ? 'bg-brand-sky text-white shadow-md shadow-sky-100' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'" class="px-5 py-2.5 rounded-full transition cursor-pointer">
+                    Bumbu & Penyedap
+                </button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+            
+            <div x-show="kategoriAktif === 'semua' || kategoriAktif === 'pokok'" class="bg-white rounded-3xl p-5 border border-slate-100 shadow-sm hover:shadow-xl hover:border-sky-100 transition duration-300 flex flex-col justify-between group">
+                <div>
+                    <div class="bg-slate-50 rounded-2xl aspect-square overflow-hidden mb-4 flex items-center justify-center relative">
+                        <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=500&q=80" alt="Beras Premium" class="object-cover h-full w-full group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 text-[10px] uppercase tracking-wider font-extrabold bg-blue-500 text-white px-2.5 py-1 rounded-md shadow-sm">Bahan Pokok</span>
+                    </div>
+                    <p class="text-xs text-slate-400 font-medium">Ukuran: 5 kg</p>
+                    <h3 class="font-bold text-slate-800 text-base mt-1 line-clamp-2 min-h-[3rem]">Beras Premium Pandan Wangi Pulen</h3>
+                    <p class="text-xs text-emerald-600 font-bold mt-1">✓ Stok Tersedia</p>
+                </div>
+                <div class="mt-6 border-t border-slate-50 pt-4">
+                    <p class="text-xs text-slate-400 line-through">Rp 85.000</p>
+                    <div class="flex justify-between items-center mt-0.5">
+                        <span class="font-extrabold text-slate-900 text-lg tracking-tight">Rp 78.500</span>
+                        <a href="https://wa.me/6282280641987?text=Halo%20Fariri%20Sembako,%20saya%20ingin%20pesan%20Beras%20Premium%20Pandan%20Wangi%205kg" target="_blank" class="bg-brand-lightsky text-brand-sky font-bold text-xs px-3 py-2 rounded-xl hover:bg-brand-sky hover:text-white transition duration-200">Beli</a>
+                    </div>
+                </div>
+            </div>
+
+            <div x-show="kategoriAktif === 'semua' || kategoriAktif === 'pokok'" class="bg-white rounded-3xl p-5 border border-slate-100 shadow-sm hover:shadow-xl hover:border-sky-100 transition duration-300 flex flex-col justify-between group">
+                <div>
+                    <div class="bg-slate-50 rounded-2xl aspect-square overflow-hidden mb-4 flex items-center justify-center relative">
+                        <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=500&q=80" alt="Gula Pasir" class="object-cover h-full w-full group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 text-[10px] uppercase tracking-wider font-extrabold bg-blue-500 text-white px-2.5 py-1 rounded-md shadow-sm">Bahan Pokok</span>
+                    </div>
+                    <p class="text-xs text-slate-400 font-medium">Ukuran: 1 kg</p>
+                    <h3 class="font-bold text-slate-800 text-base mt-1 line-clamp-2 min-h-[3rem]">Gula Pasir Kristal Putih Alami</h3>
+                    <p class="text-xs text-emerald-600 font-bold mt-1">✓ Stok Tersedia</p>
+                </div>
+                <div class="mt-6 border-t border-slate-50 pt-4">
+                    <div class="flex justify-between items-center mt-0.5">
+                        <span class="font-extrabold text-slate-900 text-lg tracking-tight">Rp 16.500</span>
+                        <a href="https://wa.me/6282280641987?text=Halo%20Fariri%20Sembako,%20saya%20ingin%20pesan%20Gula%20Pasir%201kg" target="_blank" class="bg-brand-lightsky text-brand-sky font-bold text-xs px-3 py-2 rounded-xl hover:bg-brand-sky hover:text-white transition duration-200">Beli</a>
+                    </div>
+                </div>
+            </div>
+
+            <div x-show="kategoriAktif === 'semua' || kategoriAktif === 'pokok'" class="bg-white rounded-3xl p-5 border border-slate-100 shadow-sm hover:shadow-xl hover:border-sky-100 transition duration-300 flex flex-col justify-between group">
+                <div>
+                    <div class="bg-slate-50 rounded-2xl aspect-square overflow-hidden mb-4 flex items-center justify-center relative">
+                        <img src="https://images.unsplash.com/photo-1574316071802-0d684efa7bf5?auto=format&fit=crop&w=500&q=80" alt="Tepung Terigu" class="object-cover h-full w-full group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 text-[10px] uppercase tracking-wider font-extrabold bg-blue-500 text-white px-2.5 py-1 rounded-md shadow-sm">Bahan Pokok</span>
+                    </div>
+                    <p class="text-xs text-slate-400 font-medium">Ukuran: 1 kg</p>
+                    <h3 class="font-bold text-slate-800 text-base mt-1 line-clamp-2 min-h-[3rem]">Tepung Terigu Segitiga Biru Premium</h3>
+                    <p class="text-xs text-emerald-600 font-bold mt-1">✓ Stok Tersedia</p>
+                </div>
+                <div class="mt-6 border-t border-slate-50 pt-4">
+                    <div class="flex justify-between items-center mt-0.5">
+                        <span class="font-extrabold text-slate-900 text-lg tracking-tight">Rp 14.500</span>
+                        <a href="https://wa.me/6282280641987?text=Halo%20Fariri%20Sembako,%20saya%20ingin%20pesan%20Tepung%20Terigu%201kg" target="_blank" class="bg-brand-lightsky text-brand-sky font-bold text-xs px-3 py-2 rounded-xl hover:bg-brand-sky hover:text-white transition duration-200">Beli</a>
+                    </div>
+                </div>
+            </div>
+
+            <div x-show="kategoriAktif === 'semua' || kategoriAktif === 'dapur'" class="bg-white rounded-3xl p-5 border border-slate-100 shadow-sm hover:shadow-xl hover:border-sky-100 transition duration-300 flex flex-col justify-between group">
+                <div>
+                    <div class="bg-slate-50 rounded-2xl aspect-square overflow-hidden mb-4 flex items-center justify-center relative">
+                        <img src="https://www.static-src.com/wcsstore/Indraprastha/images/catalog/medium/catalog-image/108/MTA-184809446/fortune_full01_2d4ef6ed.webp" alt="Minyak Goreng" class="object-cover h-full w-full group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 text-[10px] uppercase tracking-wider font-extrabold bg-amber-500 text-white px-2.5 py-1 rounded-md shadow-sm">Kebutuhan Dapur</span>
+                    </div>
+                    <p class="text-xs text-slate-400 font-medium">Ukuran: 2 Liter</p>
+                    <h3 class="font-bold text-slate-800 text-base mt-1 line-clamp-2 min-h-[3rem]">Minyak Goreng Sawit Jernih Fortune</h3>
+                    <p class="text-xs text-emerald-600 font-bold mt-1">✓ Stok Tersedia</p>
+                </div>
+                <div class="mt-6 border-t border-slate-50 pt-4">
+                    <div class="flex justify-between items-center mt-0.5">
+                        <span class="font-extrabold text-slate-900 text-lg tracking-tight">Rp 34.000</span>
+                        <a href="https://wa.me/6282280641987?text=Halo%20Fariri%20Sembako,%20saya%20ingin%20pesan%20Minyak%20Goreng%202L" target="_blank" class="bg-brand-lightsky text-brand-sky font-bold text-xs px-3 py-2 rounded-xl hover:bg-brand-sky hover:text-white transition duration-200">Beli</a>
+                    </div>
+                </div>
+            </div>
+
+            <div x-show="kategoriAktif === 'semua' || kategoriAktif === 'dapur'" class="bg-white rounded-3xl p-5 border border-slate-100 shadow-sm hover:shadow-xl hover:border-sky-100 transition duration-300 flex flex-col justify-between group">
+                <div>
+                    <div class="bg-slate-50 rounded-2xl aspect-square overflow-hidden mb-4 flex items-center justify-center relative">
+                        <img src="https://images.unsplash.com/photo-1516448620398-c5f44bf9f441?auto=format&fit=crop&w=500&q=80" alt="Telur Ayam" class="object-cover h-full w-full group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 text-[10px] uppercase tracking-wider font-extrabold bg-amber-500 text-white px-2.5 py-1 rounded-md shadow-sm">Kebutuhan Dapur</span>
+                    </div>
+                    <p class="text-xs text-slate-400 font-medium">Ukuran: 1 kg (Isi ~16 butir)</p>
+                    <h3 class="font-bold text-slate-800 text-base mt-1 line-clamp-2 min-h-[3rem]">Telur Ayam Negeri Fresh Peternakan</h3>
+                    <p class="text-xs text-emerald-600 font-bold mt-1">✓ Stok Tersedia</p>
+                </div>
+                <div class="mt-6 border-t border-slate-50 pt-4">
+                    <div class="flex justify-between items-center mt-0.5">
+                        <span class="font-extrabold text-slate-900 text-lg tracking-tight">Rp 28.000</span>
+                        <a href="https://wa.me/6282280641987?text=Halo%20Fariri%20Sembako,%20saya%20ingin%20pesan%20Telur%20Ayam%201kg" target="_blank" class="bg-brand-lightsky text-brand-sky font-bold text-xs px-3 py-2 rounded-xl hover:bg-brand-sky hover:text-white transition duration-200">Beli</a>
+                    </div>
+                </div>
+            </div>
+
+            <div x-show="kategoriAktif === 'semua' || kategoriAktif === 'dapur'" class="bg-white rounded-3xl p-5 border border-slate-100 shadow-sm hover:shadow-xl hover:border-sky-100 transition duration-300 flex flex-col justify-between group">
+                <div>
+                    <div class="bg-slate-50 rounded-2xl aspect-square overflow-hidden mb-4 flex items-center justify-center relative">
+                        <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=500&q=80" alt="Mie Instan" class="object-cover h-full w-full group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 text-[10px] uppercase tracking-wider font-extrabold bg-amber-500 text-white px-2.5 py-1 rounded-md shadow-sm">Kebutuhan Dapur</span>
+                    </div>
+                    <p class="text-xs text-slate-400 font-medium">Paket: 5 Bungkus</p>
+                    <h3 class="font-bold text-slate-800 text-base mt-1 line-clamp-2 min-h-[3rem]">Indomie Mi Goreng Spesial Isi 5</h3>
+                    <p class="text-xs text-emerald-600 font-bold mt-1">✓ Stok Tersedia</p>
+                </div>
+                <div class="mt-6 border-t border-slate-50 pt-4">
+                    <div class="flex justify-between items-center mt-0.5">
+                        <span class="font-extrabold text-slate-900 text-lg tracking-tight">Rp 15.500</span>
+                        <a href="https://wa.me/6282280641987?text=Halo%20Fariri%20Sembako,%20saya%20ingin%20pesan%20Paket%20Indomie%20Goreng" target="_blank" class="bg-brand-lightsky text-brand-sky font-bold text-xs px-3 py-2 rounded-xl hover:bg-brand-sky hover:text-white transition duration-200">Beli</a>
+                    </div>
+                </div>
+            </div>
+
+            <div x-show="kategoriAktif === 'semua' || kategoriAktif === 'bumbu'" class="bg-white rounded-3xl p-5 border border-slate-100 shadow-sm hover:shadow-xl hover:border-sky-100 transition duration-300 flex flex-col justify-between group">
+                <div>
+                    <div class="bg-slate-50 rounded-2xl aspect-square overflow-hidden mb-4 flex items-center justify-center relative">
+                        <img src="https://images.unsplash.com/photo-1604152135912-04a022e23696?auto=format&fit=crop&w=500&q=80" alt="Garam Beriodium" class="object-cover h-full w-full group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 text-[10px] uppercase tracking-wider font-extrabold bg-purple-500 text-white px-2.5 py-1 rounded-md shadow-sm">Bumbu</span>
+                    </div>
+                    <p class="text-xs text-slate-400 font-medium">Ukuran: 250 gram</p>
+                    <h3 class="font-bold text-slate-800 text-base mt-1 line-clamp-2 min-h-[3rem]">Garam Dapur Beriodium Halus Cap Kapal</h3>
+                    <p class="text-xs text-emerald-600 font-bold mt-1">✓ Stok Tersedia</p>
+                </div>
+                <div class="mt-6 border-t border-slate-50 pt-4">
+                    <div class="flex justify-between items-center mt-0.5">
+                        <span class="font-extrabold text-slate-900 text-lg tracking-tight">Rp 3.500</span>
+                        <a href="https://wa.me/6282280641987?text=Halo%20Fariri%20Sembako,%20saya%20ingin%20pesan%20Garam%20Cap%20Kapal" target="_blank" class="bg-brand-lightsky text-brand-sky font-bold text-xs px-3 py-2 rounded-xl hover:bg-brand-sky hover:text-white transition duration-200">Beli</a>
+                    </div>
+                </div>
+            </div>
+
+            <div x-show="kategoriAktif === 'semua' || kategoriAktif === 'bumbu'" class="bg-white rounded-3xl p-5 border border-slate-100 shadow-sm hover:shadow-xl hover:border-sky-100 transition duration-300 flex flex-col justify-between group">
+                <div>
+                    <div class="bg-slate-50 rounded-2xl aspect-square overflow-hidden mb-4 flex items-center justify-center relative">
+                        <img src="https://www.jni.co.id/cdn/shop/products/3fb3b7d7-f69c-4034-9f8c-bd0c7414ed46-bango-1525kg.jpg?v=1739157232" alt="Kecap Manis" class="object-cover h-full w-full group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 text-[10px] uppercase tracking-wider font-extrabold bg-purple-500 text-white px-2.5 py-1 rounded-md shadow-sm">Bumbu</span>
+                    </div>
+                    <p class="text-xs text-slate-400 font-medium">Ukuran: 520 ml (Pouch)</p>
+                    <h3 class="font-bold text-slate-800 text-base mt-1 line-clamp-2 min-h-[3rem]">Kecap Manis Bango Kental Alami</h3>
+                    <p class="text-xs text-emerald-600 font-bold mt-1">✓ Stok Tersedia</p>
+                </div>
+                <div class="mt-6 border-t border-slate-50 pt-4">
+                    <div class="flex justify-between items-center mt-0.5">
+                        <span class="font-extrabold text-slate-900 text-lg tracking-tight">Rp 24.000</span>
+                        <a href="https://wa.me/6282280641987?text=Halo%20Fariri%20Sembako,%20saya%20ingin%20pesan%20Kecap%20Bango%20520ml" target="_blank" class="bg-brand-lightsky text-brand-sky font-bold text-xs px-3 py-2 rounded-xl hover:bg-brand-sky hover:text-white transition duration-200">Beli</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <section id="Keunggulan" class="bg-white border-y border-slate-100 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-xl mx-auto mb-12">
+                <h2 class="text-2xl font-bold text-slate-950">Mengapa Belanja di Fariri Sembako?</h2>
+                <p class="text-slate-400 text-sm mt-2">Kami mengutamakan kualitas barang serta kecepatan layanan antar untuk warga sekitar.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div class="p-4">
+                    <div class="w-12 h-12 bg-brand-lightsky text-brand-sky rounded-2xl flex items-center justify-center mx-auto text-xl font-bold">🛒</div>
+                    <h3 class="font-bold text-base mt-4">Barang Selalu Fresh</h3>
+                    <p class="text-slate-400 text-xs mt-2">Beras, telur, dan produk lainnya langsung disuplai dari distributor utama setiap pagi.</p>
+                </div>
+                <div class="p-4">
+                    <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center mx-auto text-xl font-bold">💰</div>
+                    <h3 class="font-bold text-base mt-4">Harga Murah Jujur</h3>
+                    <p class="text-slate-400 text-xs mt-2">Bisa beli eceran maupun grosiran dengan harga transparan bersaing di pasar.</p>
+                </div>
+                <div class="p-4">
+                    <div class="w-12 h-12 bg-amber-50 text-amber-600 rounded-2xl flex items-center justify-center mx-auto text-xl font-bold">⚡</div>
+                    <h3 class="font-bold text-base mt-4">Pengantaran Cepat</h3>
+                    <p class="text-slate-400 text-xs mt-2">Pesan lewat WhatsApp, tim kurir mandiri kami langsung meluncur ke rumah Anda.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="kontak" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="bg-slate-900 border border-slate-800 rounded-[2.5rem] p-8 md:p-16 shadow-xl flex flex-col md:flex-row items-center justify-between gap-10 relative overflow-hidden">
+            <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-brand-sky/20 rounded-full blur-3xl"></div>
+            <div class="relative z-10 max-w-xl">
+                <span class="text-brand-sky text-xs font-bold uppercase tracking-widest">KIRIM DAFTAR BELANJA</span>
+                <h3 class="text-3xl md:text-4xl font-black text-white mt-3 leading-tight">Punya Catatan Belanja Sendiri? Kirim via WA!</h3>
+                <p class="text-slate-400 mt-4 text-sm md:text-base leading-relaxed">Tinggal foto catatan belanjaan Anda atau ketik daftarnya secara manual, kirim langsung ke admin WhatsApp kami. Kami siapkan semuanya!</p>
+            </div>
+            <a href="https://wa.me/628123456789?text=Halo%20Fariri%20Sembako,%20saya%20mau%20kirim%20daftar%20belanjaan..." 
+               target="_blank" 
+               class="bg-emerald-500 text-white px-8 py-4 rounded-full font-bold shadow-lg shadow-emerald-900/30 hover:bg-emerald-600 transition flex items-center gap-3 shrink-0 text-base relative z-10 cursor-pointer">
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                    <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397 0 11.93 0c3.165.001 6.14 1.233 8.377 3.469 2.237 2.235 3.469 5.211 3.469 8.378 0 6.534-5.337 11.884-11.871 11.884-.1 0-.199-.001-.299-.002-2.016-.01-3.998-.545-5.733-1.54L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.725 1.451 5.4 0 9.794-4.41 9.797-9.83.002-2.628-1.017-5.1-2.871-6.953C16.42 1.968 13.95 1.94 11.93 1.94c-5.401 0-9.798 4.411-9.802 9.831-.001 1.711.453 3.383 1.315 4.859L2.448 21.13l4.2-1.976zm11.237-5.113c-.326-.164-1.93-.953-2.229-1.063-.299-.11-.517-.164-.734.164-.217.327-.842 1.063-1.032 1.281-.19.218-.379.245-.705.082-.326-.164-1.377-.508-2.623-1.622-.969-.865-1.622-1.931-1.812-2.258-.19-.327-.02-.504.143-.666.147-.146.326-.382.49-.573.163-.19.217-.327.326-.545.11-.218.054-.409-.027-.573-.082-.164-.734-1.77-.1005-2.426-.293-.706-.593-.609-.814-.62l-.695-.012c-.24-.005-.626.085-.953.44-.326.356-1.25 1.221-1.25 2.98 0 1.76 1.279 3.46 1.459 3.707.18.245 2.517 3.845 6.098 5.391.852.368 1.516.587 2.035.75.856.27 1.636.232 2.253.14.688-.103 1.93-.789 2.202-1.511.272-.722.272-1.343.19-1.472-.081-.13-.298-.21-.624-.374z"/>
+                </svg>
+                Kirim Catatan via WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <footer class="bg-white border-t border-slate-100 py-12 text-center">
+        <div class="max-w-7xl mx-auto px-4 text-sm text-slate-400">
+            <p class="font-bold text-slate-700 text-base mb-2">Fariri Sembako</p>
+            <p class="max-w-md mx-auto text-xs text-slate-400 mb-6">Menyediakan berbagai macam kebutuhan pokok rumah tangga terlengkap dengan pelayanan ramah dan pengiriman super cepat.</p>
+            <div class="border-t border-slate-50 pt-6">
+                <p>&copy; 2026 Fariri Sembako. Hak Cipta Dilindungi Undang-Undang.</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/628123456789?text=Halo%20Fariri%20Sembako..." 
+       target="_blank" 
+       class="fixed bottom-6 right-6 bg-emerald-500 text-white p-4 rounded-full shadow-2xl hover:bg-emerald-600 hover:scale-110 transition-all duration-300 z-50 flex items-center justify-center group"
+       title="Hubungi Admin">
+        <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397 0 11.93 0c3.165.001 6.14 1.233 8.377 3.469 2.237 2.235 3.469 5.211 3.469 8.378 0 6.534-5.337 11.884-11.871 11.884-.1 0-.199-.001-.299-.002-2.016-.01-3.998-.545-5.733-1.54L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.725 1.451 5.4 0 9.794-4.41 9.797-9.83.002-2.628-1.017-5.1-2.871-6.953C16.42 1.968 13.95 1.94 11.93 1.94c-5.401 0-9.798 4.411-9.802 9.831-.001 1.711.453 3.383 1.315 4.859L2.448 21.13l4.2-1.976zm11.237-5.113c-.326-.164-1.93-.953-2.229-1.063-.299-.11-.517-.164-.734.164-.217.327-.842 1.063-1.032 1.281-.19.218-.379.245-.705.082-.326-.164-1.377-.508-2.623-1.622-.969-.865-1.622-1.931-1.812-2.258-.19-.327-.02-.504.143-.666.147-.146.326-.382.49-.573.163-.19.217-.327.326-.545.11-.218.054-.409-.027-.573-.082-.164-.734-1.77-.1005-2.426-.293-.706-.593-.609-.814-.62l-.695-.012c-.24-.005-.626.085-.953.44-.326.356-1.25 1.221-1.25 2.98 0 1.76 1.279 3.46 1.459 3.707.18.245 2.517 3.845 6.098 5.391.852.368 1.516.587 2.035.75.856.27 1.636.232 2.253.14.688-.103 1.93-.789 2.202-1.511.272-.722.272-1.343.19-1.472-.081-.13-.298-.21-.624-.374z"/>
+        </svg>
+    </a>
+
+</body>
+</html>
